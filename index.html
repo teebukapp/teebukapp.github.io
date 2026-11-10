@@ -3,45 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teebuk</title>
-<meta name="description" content="Teebuk is a golf scoring app: score your rounds, keep your history and follow your handicap index.">
+<title>Teebuk: golf scorecard for you and your friends</title>
+<meta name="description" content="Teebuk is a golf scoring app for iPhone: score the whole card on one phone, let it work out the side-game points on every hole, and follow your handicap index, even with no signal.">
+<link rel="canonical" href="https://teebukapp.github.io/">
+<link rel="alternate" hreflang="en" href="https://teebukapp.github.io/">
+<link rel="alternate" hreflang="th" href="https://teebukapp.github.io/th/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teebuk">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://teebukapp.github.io/">
+<meta property="og:title" content="Teebuk: golf scorecard for you and your friends">
+<meta property="og:description" content="Side-game points worked out on every hole, a handicap from your 18-hole rounds, and scoring that keeps going with no signal.">
+<meta property="og:image" content="https://teebukapp.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
 </head>
-<body>
-<div class="wrap">
-<header class="top">
+<body class="lp">
+<div class="holes" aria-hidden="true"><i></i></div>
+
+<header class="lp-top">
   <a class="brand" href="./"><img src="assets/teebuk-mark.png" alt="">Teebuk</a>
+  <span class="lang"><a href="th/" lang="th" hreflang="th">ภาษาไทย</a></span>
 </header>
 
-<h1>Teebuk</h1>
-<p class="effective">Score your golf rounds, keep your history and follow your handicap index — even without signal.</p>
+<main>
 
-<ul class="links">
-  <li><a href="privacy/">Privacy Policy</a></li>
-  <li><a href="terms/">Terms of Use</a></li>
-  <li><a href="support/">Help &amp; support</a></li>
-</ul>
-
-<section lang="th">
-  <h2>ภาษาไทย</h2>
-  <p>จดสกอร์กอล์ฟ เก็บประวัติรอบที่เล่น และติดตามค่าแฮนดิแคป แม้ไม่มีสัญญาณ</p>
-  <ul class="links">
-    <li><a href="th/privacy/">นโยบายความเป็นส่วนตัว</a></li>
-    <li><a href="th/terms/">ข้อกำหนดการใช้งาน</a></li>
-    <li><a href="th/support/">ความช่วยเหลือ</a></li>
-  </ul>
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Keep score with your friends</h1>
+    <p class="lede">Same group every week, and still adding up the side-game points after the round? Teebuk scores the whole card on one phone, works out the points on every hole, and updates your handicap from your 18-hole rounds.</p>
+    <a class="store" href="https://apps.apple.com/app/id6832865944">Download on the App Store</a>
+    <p class="fine">For iPhone. In Thai, English and Japanese.</p>
+  </div>
+  <div class="hero-art">
+    <figure class="phone">
+      <div class="phone-body"><div class="phone-screen">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><b></b></div>
+        <img src="assets/landing/en/score.webp" width="660" height="1256" fetchpriority="high" alt="Teebuk's scoring screen on hole 18: a 3 for birdie, a Turbo ×2 tag, and the note Offline, saved here">
+        <div class="phone-home" aria-hidden="true"></div>
+      </div></div>
+    </figure>
+  </div>
 </section>
 
-<div class="card">
-  <p><strong>Contact / ติดต่อ:</strong> <a href="mailto:teebukapp@gmail.com">teebukapp@gmail.com</a></p>
+<section class="beat">
+  <div class="beat-copy">
+    <p class="when">Before the round</p>
+    <h2>Set up the side games before you tee off</h2>
+    <ul class="points">
+      <li>Best&nbsp;1: two-a-side best ball. The team’s best score counts, one point a hole.</li>
+      <li>Skins, with tied holes carried over if you like.</li>
+      <li>Match play, one against one, when two of you are on the card.</li>
+      <li>Make any hole a turbo hole at ×2 or ×3.</li>
+    </ul>
+  </div>
+  <div class="beat-art">
+    <figure class="phone">
+      <div class="phone-body"><div class="phone-screen">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><b></b></div>
+        <img src="assets/landing/en/setup.webp" width="660" height="1256" loading="lazy" decoding="async" alt="The side-games setup screen: choosing the Best 1 pairs and making holes 9 and 18 turbo holes at ×2">
+        <div class="phone-home" aria-hidden="true"></div>
+      </div></div>
+    </figure>
+  </div>
+</section>
+
+<section class="beat">
+  <div class="beat-copy">
+    <p class="when">During the round</p>
+    <h2>See who leads on every hole</h2>
+    <p>Up to four players on one card, with quick picks to enter a score fast. Live standings show who leads, by how many points, and which turbo holes are still to play. Everything is summed up on one screen when you finish.</p>
+  </div>
+  <div class="beat-art">
+    <figure class="phone">
+      <div class="phone-body"><div class="phone-screen">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><b></b></div>
+        <img src="assets/landing/en/games.webp" width="660" height="1256" loading="lazy" decoding="async" alt="The side-games screen during a round: each player’s skins, and a Best 1 match one point apart">
+        <div class="phone-home" aria-hidden="true"></div>
+      </div></div>
+    </figure>
+  </div>
+</section>
+
+<div class="band-wrap">
+  <section class="band">
+    <p class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.2A6 6 0 0 1 18.3 10.2 4 4 0 0 1 19.6 17"/><path d="M16 18H7a4.5 4.5 0 0 1-.9-8.9"/><path d="M4 4l16 16"/></svg>Offline • saved here</p>
+    <h2>No signal out on the course? Keep scoring.</h2>
+    <p>Rounds are saved on the phone and sync when you have signal again.</p>
+  </section>
 </div>
 
-<footer>Kenichi Joaysa · Thailand</footer>
-</div>
+<section class="beat">
+  <div class="beat-copy">
+    <p class="when">After the 18th</p>
+    <h2>Finish the round and share the card</h2>
+    <p>A story-size share card with your score and the Best&nbsp;1 result. Add your photo and your group’s name, in Thai, English or Japanese.</p>
+  </div>
+  <div class="beat-art">
+    <figure class="card-shot">
+      <img src="assets/landing/en/card.webp" width="720" height="963" loading="lazy" decoding="async" alt="A share card for a round at Thai Country Club: 78, six over par, with the skins and Best 1 results and the full 18-hole scorecard">
+    </figure>
+  </div>
+</section>
+
+<section class="beat">
+  <div class="beat-copy">
+    <p class="when">After every round</p>
+    <h2>Your own handicap, from the rounds you played</h2>
+    <p>Worked out from your last 20 rounds of 18 holes, using the best 8. Your index starts at your third round. After each round, see how it moved and which rounds count.</p>
+    <p class="note">Teebuk’s index is for tracking your own progress and comparing within your group. It is not a handicap issued by a golf association or club.</p>
+  </div>
+  <div class="beat-art">
+    <figure class="hcp" role="img" aria-label="Teebuk’s handicap card: index 11.7, Mid Handicap, tier 4 of 6, 1.8 to Single Digits">
+      <div class="hcp-card">
+        <div class="hcp-top">
+          <div class="hcp-ring">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" transform="rotate(-90 60 60)"/></svg>
+            <div class="hcp-num"><strong>11.7</strong><span>Handicap index</span></div>
+          </div>
+          <div class="hcp-side"><b class="hcp-pill">Mid Handicap</b><span>Tier 4 of 6</span><span>10.0–18.9</span></div>
+        </div>
+        <div class="hcp-next"><p>1.8 to Single Digits</p><p>Single Digits starts at 9.9</p></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="beat">
+  <div class="beat-copy">
+    <p class="when">All month</p>
+    <h2>Different handicaps, one fair leaderboard</h2>
+    <p>Rank the people you follow by index, this month’s best score, or rounds played this month. “Vs handicap” shows who played furthest under their own handicap.</p>
+    <p>Follow friends, see their rounds in your feed and comment on them.</p>
+  </div>
+  <div class="beat-art">
+    <figure class="phone">
+      <div class="phone-body"><div class="phone-screen">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><b></b></div>
+        <img src="assets/landing/en/board.webp" width="660" height="1256" loading="lazy" decoding="async" alt="The leaderboard on Vs handicap for November: first place played 4.5 under their own handicap">
+        <div class="phone-home" aria-hidden="true"></div>
+      </div></div>
+    </figure>
+  </div>
+</section>
+
+<section class="plain">
+  <h2>86 courses in Thailand are in the app</h2>
+  <p>With ratings for each tee. Course not listed? Add it yourself from the scorecard.</p>
+</section>
+
+<section class="plain close">
+  <h2>Every Stroke Counted</h2>
+  <p>How long a gimme is, and who gets a mulligan, is for your friends to settle. Teebuk records the score that goes on the card.</p>
+  <a class="store" href="https://apps.apple.com/app/id6832865944">Download on the App Store</a>
+</section>
+
+</main>
+
+<footer class="lp-foot">
+  <nav aria-label="Documents and help">
+    <a href="privacy/">Privacy Policy</a>
+    <a href="terms/">Terms of Use</a>
+    <a href="support/">Help &amp; support</a>
+    <a href="th/" lang="th" hreflang="th">ภาษาไทย</a>
+  </nav>
+  <p>Contact <a href="mailto:teebukapp@gmail.com">teebukapp@gmail.com</a></p>
+  <p>Kenichi Joaysa · Thailand</p>
+  <p>Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
 </body>
 </html>
