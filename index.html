@@ -27,6 +27,11 @@
 <link rel="stylesheet" href="landing.css">
 </head>
 <body class="lp">
+<!-- Where the visitor came from. A round page shared in LINE links here with #from-round (apps/web
+     lib/site.ts). While this element is the page's target, landing.css swaps each App Store button
+     for its twin that tells Apple ct=line-round, and each language link for its twin that keeps the
+     mark; everyone else gets ct=site. No script: CSS sees a fragment through :target. -->
+<span id="from-round" hidden></span>
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.6 4L17 12H6"/></symbol>
   <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.6 14.2a5 5 0 0 1 3 5.3"/></symbol>
@@ -50,8 +55,9 @@
   <div class="lp-top-in">
     <a class="brand" href="./"><img src="assets/teebuk-mark.png" alt="">Teebuk</a>
     <nav class="lp-nav" aria-label="Language and download">
-      <span class="lang"><a href="th/" lang="th" hreflang="th">ภาษาไทย</a></span>
-      <a class="get" href="https://apps.apple.com/app/id6832865944">Download</a>
+      <span class="lang"><a class="via-site" href="th/" lang="th" hreflang="th">ภาษาไทย</a><a class="via-round" href="th/#from-round" lang="th" hreflang="th">ภาษาไทย</a></span>
+      <a class="get via-site" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=site&amp;mt=8">Download</a>
+      <a class="get via-round" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=line-round&amp;mt=8">Download</a>
     </nav>
   </div>
   <div class="holes" aria-hidden="true"><i></i></div>
@@ -63,7 +69,8 @@
   <div class="hero-copy">
     <h1>Keep score with your friends</h1>
     <p class="lede">Same group every week, and still adding up the side-game points after the round? Teebuk scores the whole card on one phone, works out the points on every hole, and updates your handicap from your 18-hole rounds.</p>
-    <a class="store" href="https://apps.apple.com/app/id6832865944">Download on the App Store</a>
+    <a class="store via-site" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=site&amp;mt=8">Download on the App Store</a>
+    <a class="store via-round" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=line-round&amp;mt=8">Download on the App Store</a>
     <p class="fine">For iPhone. In Thai, English and Japanese.</p>
   </div>
   <div class="hero-visual">
@@ -263,7 +270,8 @@
     </svg>
     <h2>Every Stroke Counted</h2>
     <p>How long a gimme is, and who gets a mulligan, is for your friends to settle. Teebuk records the score that goes on the card.</p>
-    <a class="store" href="https://apps.apple.com/app/id6832865944">Download on the App Store</a>
+    <a class="store via-site" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=site&amp;mt=8">Download on the App Store</a>
+    <a class="store via-round" href="https://apps.apple.com/app/apple-store/id6832865944?pt=ASC_PROVIDER_TOKEN&amp;ct=line-round&amp;mt=8">Download on the App Store</a>
   </div>
 </section>
 
@@ -278,7 +286,8 @@
     <a href="privacy/">Privacy Policy</a>
     <a href="terms/">Terms of Use</a>
     <a href="support/">Help &amp; support</a>
-    <a href="th/" lang="th" hreflang="th">ภาษาไทย</a>
+    <a class="via-site" href="th/" lang="th" hreflang="th">ภาษาไทย</a>
+    <a class="via-round" href="th/#from-round" lang="th" hreflang="th">ภาษาไทย</a>
   </nav>
   <div class="foot-fine">
     <p>Contact <a href="mailto:teebukapp@gmail.com">teebukapp@gmail.com</a></p>

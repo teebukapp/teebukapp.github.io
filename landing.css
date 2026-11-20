@@ -38,6 +38,13 @@
 .lp [lang="en"] { font-family: "Rubik", "Mitr", system-ui, sans-serif; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* Where the visitor came from (the note on #from-round at the top of each page). Each App Store
+   button and language link has a twin: the .via-site one shows to everyone, the .via-round one
+   while #from-round is the page's target, that is to a visitor who came from a round shared in
+   LINE. The id outranks every display set on .get, .store and .lang a. */
+#from-round:not(:target) ~ * .via-round,
+#from-round:target ~ * .via-site { display: none; }
+
 /* ---------- the bar: brand, language, a small download button, and the round's eighteen holes ---------- */
 
 .lp-top {
