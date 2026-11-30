@@ -154,11 +154,14 @@
    fairway (70–92% across the photo) stays clear of the phone. */
 .hero-in {
   max-width: var(--w); min-height: var(--hero-h); margin: 0 auto; padding: 0 var(--pad);
-  display: grid; grid-template-columns: minmax(0, 500px) var(--pw) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 540px) var(--pw) minmax(0, 1fr);
   column-gap: 48px; align-items: start;
 }
 .hero-copy { padding-top: clamp(64px, 13vh, 112px); color: var(--on-photo); }
 .lp .hero h1 { color: var(--on-photo); }
+/* The English headline is two sentences ("Snap the caddie’s card. Teebuk reads every hole"): a size
+   down from the page's h1 keeps it to three lines beside the phone. */
+.lp .hero h1:lang(en) { font-size: clamp(40px, 4.4vw, 60px); }
 .lp .lede { font-size: 19px; line-height: 1.6; color: rgba(246, 243, 232, 0.86); margin: 0 0 32px; max-width: 30em; }
 .lp .fine { font-size: 15px; color: rgba(246, 243, 232, 0.72); margin: 16px 0 0; }
 .hero-phone { grid-column: 2; align-self: end; margin-bottom: calc(-1 * var(--rise)); }
