@@ -62,10 +62,16 @@
       <p class="fine">For iPhone, in Thai, English and Japanese</p>
     </div>
     <div class="hero-phone">
+      <!-- The app's own scan, recorded from the app (2026-11-30: marketing/launch-film/render/preview-capture.cjs's scan
+           flow, stopped before Save, whose next screen shows the free-scan count). It loops, holding 2 s on the
+           check: a phone visitor meets it below the button. -->
       <figure class="phone">
         <div class="phone-body"><div class="phone-screen">
           <div class="phone-status" aria-hidden="true"><span>9:41</span><b></b></div>
-          <img src="assets/landing/en/scan.webp" width="660" height="1353" alt="Teebuk’s scorecard check: the caddie’s handwritten card for Phum at the top, and the 18 holes the app read below it, 78 in all">
+          <video autoplay muted loop playsinline preload="auto" width="600" height="1170" poster="assets/landing/en/scan.webp" aria-label="Teebuk reads Phum’s handwritten caddie card, all 18 holes, then asks whether the triangle is a birdie and the circle a par before the round is saved">
+            <source src="assets/landing/en/scan.mp4" type="video/mp4">
+          </video>
+          <img class="still" src="assets/landing/en/scan.webp" width="600" height="1170" alt="Teebuk reading Phum’s handwritten caddie card, with the 18 holes it read shown under the photo">
           <div class="phone-home" aria-hidden="true"></div>
         </div></div>
       </figure>

@@ -30,7 +30,8 @@
   --pad: clamp(20px, 5vw, 40px);
   --hero-h: clamp(600px, calc(100svh - 72px), 840px);
   --pw: clamp(232px, 21vw, 296px);   /* the hero phone's width */
-  --rise: calc(var(--pw) * 0.6);      /* how far the hero phone runs past the photo's bottom edge */
+  --rise: calc(var(--pw) * 0.25);     /* how far the hero phone runs past the photo's bottom edge: a
+                                         little, so most of its screen is in the first view */
   font-size: 18px;
   overflow-x: clip;
 }
@@ -127,6 +128,8 @@
 .store:active { transform: scale(0.98); }
 .store:focus-visible, .lp a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .store:focus-visible { border-radius: 999px; }
+/* On the photo and the black finale the ink ring would vanish: the light one there. */
+.hero .store:focus-visible, .finale .store:focus-visible { outline-color: var(--on-photo); }
 
 /* ---------- hero: the course, the headline on its calm side, the phone rising out of it ---------- */
 
@@ -166,6 +169,10 @@
 .lp .fine { font-size: 15px; color: rgba(246, 243, 232, 0.72); margin: 16px 0 0; }
 .hero-phone { grid-column: 2; align-self: end; margin-bottom: calc(-1 * var(--rise)); }
 .hero-phone .phone { width: 100%; }
+/* The screen is the app's scan, recorded (600 × 1170, the app's screen between the status bar and the
+   home bar); the still stands in for a visitor who asked for less motion. */
+.hero-phone video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1170; background: var(--shot); }
+.hero-phone .still { display: none; }
 
 /* ---------- three facts in one row ---------- */
 
@@ -306,6 +313,12 @@
    in the background, a preview that takes its picture on the first frame) holds the first keyframe,
    and a faded-out first keyframe would leave the headline and the button invisible there. */
 @keyframes rise { from { transform: translateY(8px); } }
+
+/* The scan plays on its own; a visitor who asked for less motion sees one frame of it instead. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone video { display: none; }
+  .hero-phone .still { display: block; }
+}
 @keyframes get-in { from { opacity: 0; visibility: hidden; } }
 @keyframes ring { from { stroke-dasharray: 0 100; } }
 
