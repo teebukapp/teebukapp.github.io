@@ -1,27 +1,36 @@
 /* Teebuk's two home pages: site/index.html (English) and site/th/index.html (Thai).
-   Loaded after style.css and built on its tokens, so the legal pages are untouched.
+   Loaded after style.css and built on its tokens (sand ground, ink, the brand green), so the legal
+   pages are untouched.
 
-   The layout follows swingu.com (owner, 2026-11-11): a centred headline, a wide picture with the phone
-   standing up out of it as you scroll and facts popping out round it, a grid of tiles, then one
-   section per part of the round with its points in a grid and the phone in a tray beside them.
+   The page is one Saturday round, top to bottom (owner's "รื้อใหญ่" after an unslop audit,
+   2026-11-30). A scene hero: the owner's photo of a Thai course in morning mist fills the width, the
+   headline sits on its calm left side, and the scoring phone rises out of its bottom edge. Then one
+   row of three facts, and one section per part of the round, each a short text beside one real
+   screen, its points ruled like the lines of a scorecard. The colour lives in two places only: the
+   photo and the handicap card. Everything else is sand, ink and one green button.
 
-   The page runs no script (the privacy policy says only /u/ does). All motion is CSS, and all of
-   it is an extra: without scroll timelines, or with Reduce Motion on, every word and picture is
-   simply there in its final place. */
+   The page runs no script (the privacy policy says only /u/ does). The only motion is the
+   headline's short entrance and what the scroll drives: the eighteen holes in the bar, the bar's
+   button arriving once the big one has gone by, and the handicap ring filling. Without scroll
+   timelines, or with Reduce Motion on, everything is simply there. */
 
 .lp {
   --black: #0f110d;            /* the app's black card */
   --on-black: #f1efe4;
   --on-black-2: #b4b2a6;
+  --on-photo: #f6f3e8;
   --frame: #16180f;            /* the phone's body */
   --shot: #efebe0;             /* the app's light ground, behind every screenshot */
-  --tray: color-mix(in srgb, var(--ink) 6%, var(--ground));
   --tier: #d9a621;             /* Mid Handicap's colour in the app (TIER_SWATCH.intermediate) */
   --on-tier: #47360b;
-  --lift: 0 34px 70px -30px rgba(26, 28, 22, 0.45), 0 10px 24px -14px rgba(26, 28, 22, 0.25);
+  --lift: 0 24px 48px -24px rgba(26, 28, 22, 0.36), 0 8px 16px -8px rgba(26, 28, 22, 0.16);
   --edge: transparent;         /* a hairline round dark things, needed on the dark ground only */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --w: 1160px;
   --pad: clamp(20px, 5vw, 40px);
+  --hero-h: clamp(600px, calc(100svh - 72px), 840px);
+  --pw: clamp(232px, 21vw, 296px);   /* the hero phone's width */
+  --rise: calc(var(--pw) * 0.6);      /* how far the hero phone runs past the photo's bottom edge */
   font-size: 18px;
   overflow-x: clip;
 }
@@ -29,14 +38,13 @@
   .lp {
     --black: #1b1b1e;
     --frame: #050505;
-    --lift: 0 34px 70px -30px #000;
-    --edge: rgba(241, 239, 228, 0.14);
+    --lift: 0 24px 48px -24px #000;
+    --edge: rgba(241, 239, 228, 0.12);
   }
 }
 
 /* English inside a Thai page (the closing line) keeps the Latin face and its weight. */
 .lp [lang="en"] { font-family: "Rubik", "Mitr", system-ui, sans-serif; }
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* Where the visitor came from (the note on #from-round at the top of each page). Each App Store
    button and language link has a twin: the .via-site one shows to everyone, the .via-round one
@@ -47,34 +55,31 @@
 
 /* ---------- the bar: brand, language, a small download button, and the round's eighteen holes ---------- */
 
-.lp-top {
-  position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--ground) 86%, transparent);
-  -webkit-backdrop-filter: saturate(1.3) blur(14px); backdrop-filter: saturate(1.3) blur(14px);
-}
+.lp-top { position: sticky; top: 0; z-index: 20; background: var(--ground); }
 .lp-top-in {
-  max-width: var(--w); margin: 0 auto; padding: 14px var(--pad);
+  max-width: var(--w); margin: 0 auto; padding: 16px var(--pad) 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.lp-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
-.lp-nav .lang a { color: var(--ink2); text-decoration: none; }
+.lp-nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.lp-nav .lang a { color: var(--ink2); text-decoration: none; transition: color 0.15s var(--ease); }
 .lp-nav .lang a:hover { color: var(--ink); }
 .get {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px;
   background: var(--ink); color: var(--ground); font-weight: 500; text-decoration: none; white-space: nowrap;
-  transition: transform 0.18s ease;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
 }
-.get:hover { transform: translateY(-1px); }
+.get:hover { background: color-mix(in srgb, var(--ink) 84%, var(--ground)); }
+.get:active { transform: scale(0.97); }
 .lp a.get:focus-visible { border-radius: 999px; }
 
-/* The hole view's progress row: eighteen dashes, green for the holes behind you and ink for the
-   one you are on. Here the round is the page, and scrolling plays it. Stepped, so a dash is
-   either played or not. Hidden where a browser cannot tie it to the scroll. */
+/* The signature. The hole view's progress row: eighteen dashes, green for the holes behind you and
+   ink for the one you are on. Here the round is the page, and scrolling plays it. Stepped, so a dash
+   is either played or not. Hidden where a browser cannot tie it to the scroll. */
 .holes { display: none; }
 @supports (animation-timeline: scroll()) {
   .holes { display: block; padding: 0 var(--pad); }
   .holes i {
-    --gap: 5px;
+    --gap: 4px;
     --dash: calc((100% - 17 * var(--gap)) / 18);
     display: block; max-width: calc(var(--w) - 2 * var(--pad)); height: 3px; margin: 0 auto;
     /* Two layers only, so the two sizes below animate as numbers (a third, colour-only layer
@@ -92,229 +97,138 @@
 }
 @keyframes holes { to { background-size: 100% 100%, 105.5556% 100%; } }
 
-/* ---------- type ---------- */
+/* ---------- type: Rubik and Mitr, 500 at most, size and colour for hierarchy ---------- */
 
 .lp h1 {
-  font-size: clamp(42px, 6.4vw, 82px); line-height: 1.06; letter-spacing: -0.025em;
-  font-weight: 600; margin: 0 0 22px; text-wrap: balance; color: var(--accent-ink);
+  font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.03em;
+  font-weight: 500; margin: 0 0 24px; text-wrap: balance;
 }
-.lp h1:lang(th) { font-weight: 500; line-height: 1.26; letter-spacing: 0; }
+.lp h1:lang(th) { font-size: clamp(40px, 5vw, 64px); line-height: 1.24; letter-spacing: 0; }
 .lp h2 {
-  font-size: clamp(32px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -0.02em;
-  font-weight: 600; margin: 0 0 18px; text-wrap: balance;
+  font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em;
+  font-weight: 500; margin: 0 0 16px; text-wrap: balance;
 }
-.lp h2:lang(th) { font-weight: 500; line-height: 1.34; letter-spacing: 0; }
-.lp h2[lang="en"] { font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.lp h2:lang(th) { line-height: 1.32; letter-spacing: 0; }
+.lp h2[lang="en"] { line-height: 1.08; letter-spacing: -0.03em; }
 .lp p { margin: 0 0 16px; max-width: 34em; text-wrap: pretty; }
-.lp .lede { font-size: clamp(18px, 1.7vw, 21px); margin: 0 auto 30px; max-width: 36em; }
-.lp .fine { font-size: 15px; color: var(--muted); margin: 16px auto 0; }
-.lp .sub { font-size: clamp(18px, 1.6vw, 20px); color: var(--ink2); margin-bottom: 34px; }
+.lp .sub { font-size: 19px; line-height: 1.6; color: var(--ink2); margin: 0 0 32px; }
+.lp .note { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 24px 0 0; max-width: 32em; }
 
-/* Where in the round this happens. The page is one round in order, so the label is the order. */
-.lp .when { font-size: 16px; font-weight: 500; color: var(--accent-ink); margin: 0 0 14px; }
-
-.lp .note { font-size: 15px; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 14px; margin-top: 30px; }
-
-/* ---------- the button ---------- */
+/* ---------- the button: the one green thing on the page ---------- */
 
 .store {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 58px; padding: 0 30px; border-radius: 999px;
+  height: 48px; padding: 0 24px; border-radius: 999px;
   background: var(--accent); color: #10140e;
-  font-size: 18px; font-weight: 600; text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
 }
-.store:lang(th) { font-weight: 500; }
-.store:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px var(--accent); }
-.store:active { transform: translateY(0); box-shadow: none; }
-.store:focus-visible, .lp a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.store:hover { background: color-mix(in srgb, var(--accent) 86%, #ffffff); }
+.store:active { transform: scale(0.98); }
+.store:focus-visible, .lp a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .store:focus-visible { border-radius: 999px; }
 
-/* ---------- hero: headline, the wide picture, the phone standing out of it ---------- */
+/* ---------- hero: the course, the headline on its calm side, the phone rising out of it ---------- */
 
-.hero { padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 7vw, 96px); text-align: center; }
-.hero-copy { max-width: 860px; margin: 0 auto; padding: 0 var(--pad); }
-
-.hero-visual {
-  --stage-h: clamp(260px, 36vw, 460px);
-  --pw: clamp(206px, 23vw, 290px);
-  max-width: 1240px; margin: clamp(40px, 6vw, 64px) auto 0; padding: 0 var(--pad);
+.hero { position: relative; isolation: isolate; }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #2a3324; }
+/* The owner's photo (ChatGPT image generation, 2026-11-11), 3:2: limestone hills in mist, a green
+   with a red flag on the left, a group walking up the fairway with their caddies on the right.
+   Toned down to 0.8 so the phone in front stays the brightest thing (owner, 2026-11-11); --dim is
+   the one number to change. A video can take the photo's place, see the note in the page. */
+.scene > img, .scene > video {
+  --dim: 0.8;
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 16%;
+  filter: brightness(var(--dim));
 }
-/* The wide picture. Drawn for now: one hole from above, cloud shadows drifting over it. A video
-   (muted, looping, playsinline) goes in the same box and covers the drawing; see the page source. */
-.stage {
-  position: relative; height: var(--stage-h); overflow: hidden; isolation: isolate;
-  border-radius: clamp(22px, 3vw, 34px); background: #3d7a3f;
-  box-shadow: 0 30px 60px -36px rgba(20, 40, 18, 0.55);
-}
-.stage > svg, .stage > video, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
-.stage > svg, .stage > img { transform-origin: 50% 40%; }
-/* A photo or a video takes the drawing's place: the drawing is not painted under it. */
-.stage:has(> img, > video) > svg { display: none; }
-/* The photo is 3:2 and the box is wide, so only a band of it shows. At the drawing's height that
-   band held the peaks or the fairway, never both. So a photo gets a taller box, and --focus sets
-   the band: from just above the highest peak (7% down the photo) to below the group's feet (75%).
-   On a phone the box is nearly square and the sides go instead; 60% across keeps the group (70–92%
-   of the width) in, at the cost of some bunker on the far left. */
-.hero-visual:has(.stage > img) { --stage-h: clamp(280px, 46vw, 600px); }
-.stage > img { --focus: 20%; object-position: 60% var(--focus); }
-/* Toned down a little so the phone in front stays the brightest thing in the picture (owner,
-   2026-11-11). --dim is the one number to change: 1 is the photo as it came, lower is darker. */
-.stage > img { --dim: 0.8; filter: brightness(var(--dim)); }
-/* Cloud shadows, as a drone shot would catch them. HTML, not part of the drawing, so moving them
-   never repaints it. A video brings its own sky, so they go when one is in. */
-.stage .clouds {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 72%; z-index: 1; pointer-events: none;
+/* Shade on the headline's side only, and the bottom edge let down into the page's ground, so the
+   photo has no hard edge where the phone runs past it. Neutral, never a colour. */
+.scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(34% 34% at 28% 30%, rgba(4, 18, 10, 0.30), rgba(4, 18, 10, 0) 70%),
-    radial-gradient(26% 28% at 74% 76%, rgba(4, 18, 10, 0.22), rgba(4, 18, 10, 0) 70%);
-  transform: translateX(20%);
-}
-.stage:has(> img, > video) .clouds { display: none; }
-.stage::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(85% 75% at 50% 40%, rgba(6, 20, 10, 0) 55%, rgba(6, 20, 10, 0.34));
+    linear-gradient(90deg, rgba(10, 12, 8, 0.62) 0%, rgba(10, 12, 8, 0.38) 36%, rgba(10, 12, 8, 0) 62%),
+    linear-gradient(to bottom, rgba(10, 12, 8, 0) 72%, var(--ground) 100%);
 }
 
-.hero-phone {
-  position: relative; z-index: 2; width: var(--pw);
-  margin: calc(var(--stage-h) * -0.6) auto 0; perspective: 1600px;
+/* Text column, the phone, and the rest of the photo: on a wide screen the group walking up the
+   fairway (70–92% across the photo) stays clear of the phone. */
+.hero-in {
+  max-width: var(--w); min-height: var(--hero-h); margin: 0 auto; padding: 0 var(--pad);
+  display: grid; grid-template-columns: minmax(0, 500px) var(--pw) minmax(0, 1fr);
+  column-gap: 48px; align-items: start;
 }
-.hero-phone .phone { width: 100%; transform-origin: 50% 18%; }
+.hero-copy { padding-top: clamp(64px, 13vh, 112px); color: var(--on-photo); }
+.lp .hero h1 { color: var(--on-photo); }
+.lp .lede { font-size: 19px; line-height: 1.6; color: rgba(246, 243, 232, 0.86); margin: 0 0 32px; max-width: 30em; }
+.lp .fine { font-size: 15px; color: rgba(246, 243, 232, 0.72); margin: 16px 0 0; }
+.hero-phone { grid-column: 2; align-self: end; margin-bottom: calc(-1 * var(--rise)); }
+.hero-phone .phone { width: 100%; }
 
-/* Facts round the phone, the way the reference pops its numbers out. Every one is true of the app. */
-.badges { position: absolute; inset: 0; pointer-events: none; }
-.lp .badge {
-  position: absolute; display: flex; align-items: center; gap: 10px; text-align: left; margin: 0; max-width: none;
-  padding: 9px 18px 9px 9px; border-radius: 18px; white-space: nowrap;
-  background: var(--surface); box-shadow: var(--lift); outline: 1px solid var(--rule);
-  transform: rotate(var(--r));
-}
-.badge i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--c); color: #fff; }
-.badge i svg { width: 21px; height: 21px; }
-.badge b { display: block; font: 600 20px/1.15 "Rubik", "Mitr", sans-serif; color: var(--ink); }
-.badge b:lang(th) { font-weight: 500; }
-.badge span { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); }
-.k1 { --r: -6deg; --c: var(--accent); --fx: 90px; --fy: 30px; left: -60%; top: 30%; }
-.k2 { --r: 5deg; --c: #d9a621; --fx: -90px; --fy: 60px; right: -62%; top: 15%; }
-.k3 { --r: 4deg; --c: #4f8fb5; --fx: 80px; --fy: -40px; left: -52%; top: 58%; }
-.k4 { --r: -5deg; --c: #d9534f; --fx: -80px; --fy: -60px; right: -54%; top: 64%; }
+/* ---------- three facts in one row ---------- */
 
-/* ---------- tiles ---------- */
+.facts {
+  max-width: var(--w); margin: 0 auto; padding: calc(var(--rise) + 64px) var(--pad) 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;
+}
+.fact { border-top: 1px solid var(--rule); padding-top: 20px; }
+.lp .fact h2 { font-size: 22px; line-height: 1.4; letter-spacing: 0; margin: 0 0 8px; }
+.lp .fact h2[lang="en"], .lp .fact h2:lang(en) { line-height: 1.3; letter-spacing: -0.01em; }
+.lp .fact p { font-size: 16px; line-height: 1.6; color: var(--ink2); margin: 0; }
+.count { font-weight: inherit; font-variant-numeric: tabular-nums; }
 
-.bento {
-  max-width: var(--w); margin: 0 auto; padding: 0 var(--pad);
-  display: grid; gap: clamp(14px, 1.8vw, 20px);
-}
-@media (min-width: 880px) {
-  .bento { grid-template-columns: 1.05fr 1fr 0.95fr; }
-  .t-off, .t-card { grid-row: span 2; }
-}
-.tile {
-  position: relative; overflow: hidden;
-  border-radius: clamp(22px, 2.6vw, 30px); padding: clamp(26px, 3vw, 36px);
-  background: var(--surface); border: 1px solid var(--rule);
-}
-.lp .tile h2 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
-.lp .tile h2:lang(th) { line-height: 1.4; letter-spacing: 0; }
-.lp .tile p { font-size: 16px; color: var(--ink2); margin: 0; }
-.big { display: block; font: 600 clamp(68px, 7vw, 96px)/0.95 "Rubik", sans-serif; letter-spacing: -0.04em; margin: 0 0 10px; }
-
-.t-off { background: var(--black); border-color: var(--edge); display: flex; flex-direction: column; min-height: 440px; }
-.lp .t-off h2 { color: var(--on-black); }
-.lp .t-off p { color: var(--on-black-2); }
-.lp .chip {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px;
-  padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(241, 239, 228, 0.22);
-  color: var(--on-black-2); font-size: 15px;
-}
-.chip svg { width: 17px; height: 17px; flex: none; }
-/* A round kept on the phone: fourteen holes in, saved as it goes. */
-.saved { margin-top: auto; padding-top: 40px; }
-.saved i {
-  --gap: 5px; --dash: calc((100% - 17 * var(--gap)) / 18);
-  display: block; height: 6px;
-  background: linear-gradient(var(--accent), var(--accent)) left / 77.8% 100% no-repeat, rgba(241, 239, 228, 0.16);
-  -webkit-mask: repeating-linear-gradient(to right, #000 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--gap)));
-  mask: repeating-linear-gradient(to right, #000 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--gap)));
-}
-
-.t-card { background: var(--tray); border: 0; display: flex; flex-direction: column; min-height: 440px; }
-.t-card figure { margin: auto -10% -18% 18%; padding-top: 30px; }
-.t-card img {
-  display: block; width: 100%; height: auto; border-radius: 26px; background: #14160f;
-  box-shadow: var(--lift); transform: rotate(-5deg); transform-origin: 30% 30%;
-}
-
-.t-green { background: var(--accent); border: 0; color: #0f1a10; }
-.lp .t-green h2, .lp .t-green p { color: #0f1a10; }
-
-/* ---------- one section per part of the round ---------- */
+/* ---------- one section per part of the round: text beside one real screen ---------- */
 
 .feat {
-  max-width: var(--w); margin: 0 auto; padding: clamp(80px, 11vw, 150px) var(--pad) 0;
-  display: grid; align-items: center; gap: clamp(40px, 6vw, 80px);
+  max-width: var(--w); margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--pad) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 48px 96px;
 }
-@media (min-width: 920px) {
-  .feat { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
-  .feat.flip { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
-  .feat.flip .tray { order: -1; }
-}
-.fgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px 34px; }
-@media (min-width: 560px) { .fgrid { grid-template-columns: 1fr 1fr; } }
-.lp .fgrid h3 {
-  display: flex; align-items: center; gap: 9px; margin: 0 0 6px;
-  font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--accent-ink);
-}
-.lp .fgrid h3:lang(th) { font-weight: 500; }
-.fgrid h3 svg { width: 21px; height: 21px; flex: none; }
-.lp .fgrid p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink2); }
+.feat.flip { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+.feat.flip .feat-visual { order: -1; }
+.feat-visual { display: grid; justify-items: center; }
+.feat-visual .phone { width: min(100%, 288px); }
 
-/* The tray: the reference's grey panel with the phone standing in it. */
-.tray {
-  display: grid; justify-items: center; gap: 22px;
-  background: var(--tray); border-radius: clamp(26px, 3vw, 38px);
-  padding: clamp(40px, 5vw, 60px) clamp(22px, 4vw, 48px) 30px;
+/* The points, ruled like the lines of a scorecard: the name, then what it does. */
+.rows { margin: 0; border-top: 1px solid var(--rule); }
+.rows > div {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 4px 24px;
+  padding: 16px 0; border-bottom: 1px solid var(--rule);
 }
-.tray .phone { width: min(100%, 272px); }
-.tray .hcp { margin: clamp(30px, 5vw, 70px) auto; }
+.rows dt { font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--ink); }
+.rows dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink2); }
 
-/* Two screens in one phone, the second fading in over the first and back. */
-.slides { display: grid; }
-.slides img { grid-area: 1 / 1; }
-.slides img + img { opacity: 0; }
-.dots { display: flex; gap: 8px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
-.dots i:first-child { background: var(--ink2); }
+/* The share card is a real object: the dark story card, a little turned, as if laid on the table. */
+.shot { margin: 0; width: min(100%, 360px); }
+.shot img {
+  display: block; width: 100%; height: auto; border-radius: 28px; background: #14160f;
+  box-shadow: var(--lift); outline: 1px solid var(--edge); transform: rotate(-3deg);
+}
 
 /* ---------- the close ---------- */
 
-.finale { max-width: 1240px; margin: 0 auto; padding: clamp(90px, 12vw, 160px) var(--pad) clamp(64px, 9vw, 110px); }
+.finale { max-width: var(--w); margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--pad) clamp(64px, 8vw, 96px); }
 .finale-in {
-  position: relative; overflow: hidden; isolation: isolate; text-align: center;
-  border-radius: clamp(26px, 3.4vw, 40px); padding: clamp(84px, 12vw, 170px) clamp(24px, 6vw, 80px);
-  background: radial-gradient(120% 90% at 50% 100%, #2f7a3e 0%, #174a26 45%, #0e2a17 100%);
+  text-align: center; border-radius: 24px; outline: 1px solid var(--edge);
+  background: var(--black); padding: clamp(64px, 9vw, 112px) clamp(24px, 6vw, 80px);
 }
-.finale-in > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transform-origin: 50% 70%; }
-.lp .finale h2 { color: #f6f3e8; font-size: clamp(42px, 6.4vw, 84px); margin-inline: auto; }
-.lp .finale p { color: rgba(241, 239, 228, 0.78); margin: 0 auto 30px; font-size: clamp(17px, 1.6vw, 20px); text-wrap: balance; }
+.lp .finale h2 { color: var(--on-black); font-size: clamp(40px, 5.4vw, 72px); margin: 0 auto 16px; }
+.lp .finale p { color: var(--on-black-2); margin: 0 auto 32px; font-size: 19px; line-height: 1.6; text-wrap: balance; }
 
 /* ---------- footer ---------- */
 
 .lp-foot {
   max-width: var(--w); margin: 0 auto; padding: 40px var(--pad) 56px;
   border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
-  display: grid; gap: 22px 40px;
+  display: grid; gap: 24px 40px;
 }
 @media (min-width: 760px) { .lp-foot { grid-template-columns: 1fr auto; } .foot-fine { grid-column: 1 / -1; } }
-.lp .foot-brand p { color: var(--ink2); font-size: 16px; margin: 10px 0 0; }
-.lp-foot nav { display: flex; flex-wrap: wrap; gap: 8px 26px; align-content: start; font-size: 15px; }
+.lp .foot-brand p { color: var(--ink2); font-size: 16px; margin: 8px 0 0; }
+.lp-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-content: start; font-size: 15px; }
 .lp-foot nav a { color: var(--ink2); }
-.lp .lp-foot p { color: var(--muted); max-width: 60em; margin: 0 0 6px; }
+.lp .lp-foot p { color: var(--muted); max-width: 60em; margin: 0 0 8px; }
 
 /* ---------- the phone ---------- */
 
-.phone { container-type: inline-size; width: min(100%, 318px); margin: 0 auto; }
+.phone { container-type: inline-size; width: min(100%, 320px); margin: 0 auto; }
 .phone-body {
   background: var(--frame); border-radius: 15.5cqw; padding: 2.9cqw;
   box-shadow: var(--lift); outline: 1px solid var(--edge);
@@ -335,7 +249,7 @@
 .phone-home { height: 6.4cqw; display: grid; place-items: center; }
 .phone-home::after { content: ""; width: 36%; height: 1.5cqw; border-radius: 999px; background: rgba(26, 28, 22, 0.3); }
 
-/* ---------- the handicap card, drawn here (the ring fills as it scrolls into view) ---------- */
+/* ---------- the handicap card, drawn as the app draws it (the ring fills as it comes into view) ---------- */
 
 .hcp { container-type: inline-size; width: min(100%, 400px); margin: 0 auto; view-timeline: --hcp block; }
 .hcp-card {
@@ -347,6 +261,7 @@
 .hcp-ring { position: relative; aspect-ratio: 1; }
 .hcp-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hcp-ring .track { fill: none; stroke: rgba(241, 239, 228, 0.13); stroke-width: 9; }
+/* The glow is the app's own ring (the owner's pick there), kept so the card looks like the app. */
 .hcp-ring .arc {
   fill: none; stroke: var(--tier); stroke-width: 9; stroke-linecap: round;
   stroke-dasharray: 80 100;
@@ -369,67 +284,27 @@
 .lp .hcp-next p { margin: 0; max-width: none; color: #b4b2a6; font-size: 4.2cqw; line-height: 1.5; font-weight: 400; }
 .lp .hcp-next p:first-child { color: #f1efe4; font-size: 5cqw; font-weight: 500; }
 
-/* ---------- motion ----------
-   Time-based: the headline's entrance, the cloud shadows and the two-screen phones. Everything
-   else is tied to the scroll, so a page whose clock is frozen still shows what is in view. */
+/* ---------- motion: one short entrance, and only what the scroll drives ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  .hero-copy > :nth-child(2) { animation-delay: 0.07s; }
-  .hero-copy > :nth-child(3) { animation-delay: 0.14s; }
-  .hero-copy > :nth-child(4) { animation-delay: 0.2s; }
-
-  .stage .clouds { animation: clouds 48s linear infinite; }
-
-  .slides img + img { animation: slide-b 9s ease-in-out infinite; }
-  .dots i:first-child { animation: dot-a 9s ease-in-out infinite; }
-  .dots i:last-child { animation: dot-b 9s ease-in-out infinite; }
+  .hero-copy > * { animation: rise 0.5s var(--ease) backwards; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.05s; }
+  .hero-copy > :nth-child(3), .hero-copy > :nth-child(4) { animation-delay: 0.1s; }
+  .hero-copy > :nth-child(5) { animation-delay: 0.15s; }
 
   @supports (animation-timeline: view()) {
     /* The bar's button comes in once the hero's button has gone by. */
-    .get { animation: get-in linear both; animation-timeline: scroll(root block); animation-range: 28vh 44vh; }
-
-    /* The phone lies back in the picture and stands up as you scroll; the picture eases out. */
-    .hero-phone .phone { animation: stand linear both; animation-timeline: scroll(root block); animation-range: 0 58vh; }
-    .stage > svg { animation: stage-out linear both; animation-timeline: scroll(root block); animation-range: 0 110vh; }
-    /* A photo eases out less: it is already cropped to a band with little to spare at either end. */
-    .stage > img { animation: photo-out linear both; animation-timeline: scroll(root block); animation-range: 0 110vh; }
-    .badge { animation: pop linear both; animation-timeline: scroll(root block); animation-range: 6vh 42vh; }
-    .k2 { animation-range: 10vh 46vh; }
-    .k3 { animation-range: 14vh 50vh; }
-    .k4 { animation-range: 18vh 54vh; }
-
-    /* Everything else rises into place as it comes into view. */
-    .reveal, .fgrid li, .tile { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-    .tray .phone, .tray .hcp { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-    .saved i { animation: fill linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+    .get { animation: get-in linear both; animation-timeline: scroll(root block); animation-range: 40vh 56vh; }
     .hcp-ring .arc { animation: ring linear both; animation-timeline: --hcp; animation-range: entry 30% cover 52%; }
-    .finale-in > svg { animation: contour linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { .dots { display: none; } }
 
 /* The entrance moves things; it never hides them. A page whose clock is not running (a tab opened
    in the background, a preview that takes its picture on the first frame) holds the first keyframe,
    and a faded-out first keyframe would leave the headline and the button invisible there. */
-@keyframes rise { from { transform: translateY(18px); } }
-@keyframes clouds { from { transform: translateX(-100%); } to { transform: translateX(150%); } }
-@keyframes slide-b { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes dot-a { 0%, 42% { background: var(--ink2); } 50%, 92% { background: var(--rule); } 100% { background: var(--ink2); } }
-@keyframes dot-b { 0%, 42% { background: var(--rule); } 50%, 92% { background: var(--ink2); } 100% { background: var(--rule); } }
-@keyframes get-in { from { opacity: 0; transform: translateY(-8px) scale(0.96); visibility: hidden; } }
-@keyframes stand { from { transform: rotateX(28deg) rotateY(-12deg) rotateZ(-7deg) translateY(30px) scale(0.93); } }
-@keyframes stage-out { from { transform: scale(1.14); } to { transform: scale(1) translateY(-4%); } }
-@keyframes photo-out { from { transform: scale(1.04); } to { transform: scale(1); } }
-@keyframes pop {
-  from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.3) rotate(calc(var(--r) - 28deg)); }
-  60% { opacity: 1; }
-}
-@keyframes reveal { from { opacity: 0; transform: translateY(56px); } }
-@keyframes drift { from { transform: translateY(30px); } to { transform: translateY(-30px); } }
-@keyframes fill { from { background-size: 0% 100%, auto; } }
+@keyframes rise { from { transform: translateY(8px); } }
+@keyframes get-in { from { opacity: 0; visibility: hidden; } }
 @keyframes ring { from { stroke-dasharray: 0 100; } }
-@keyframes contour { from { transform: scale(0.72) rotate(-8deg); opacity: 0.4; } }
 
 /* On paper nothing scrolls: the ring is full and nothing is shifted. */
 @media print {
@@ -438,21 +313,34 @@
   .lp *, .lp *::before, .lp *::after { animation: none !important; }
 }
 
-/* ---------- small screens ---------- */
+/* ---------- narrower screens ---------- */
 
-@media (max-width: 879px) {
-  .t-off, .t-card { min-height: 0; }
-  .t-off .saved { padding-top: 34px; }
-  .t-card figure { margin: 4px -14% -26% 14%; }
+@media (max-width: 1023px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr) var(--pw); column-gap: 40px; }
+  .feat, .feat.flip { gap: 48px 56px; }
 }
-@media (max-width: 600px) {
-  .lp-top-in { padding-block: 12px; }
-  .get { height: 36px; padding: 0 14px; font-size: 14px; }
-  .badge { gap: 7px; padding: 6px 11px 6px 6px; border-radius: 14px; }
-  .badge i { width: 30px; height: 30px; border-radius: 9px; }
-  .badge i svg { width: 16px; height: 16px; }
-  .badge b { font-size: 15px; }
-  .badge span { font-size: 11px; }
-  .k1 { left: -38%; } .k2 { right: -40%; } .k3 { left: -36%; } .k4 { right: -38%; }
-  .fgrid { gap: 22px; }
+@media (max-width: 759px) {
+  .lp { --pw: min(64vw, 248px); --rise: calc(var(--pw) * 0.56); }
+  .lp-top-in { padding-block: 12px 8px; }
+  .lp-nav { gap: 16px; }
+  .get { height: 32px; padding: 0 12px; font-size: 14px; }
+
+  /* The photo stays behind the whole block; the shade comes from the top, where the words are. */
+  .scene > img, .scene > video { object-position: 58% 20%; }
+  .scene::after {
+    background:
+      linear-gradient(to bottom, rgba(10, 12, 8, 0.64) 0%, rgba(10, 12, 8, 0.4) 44%, rgba(10, 12, 8, 0) 68%),
+      linear-gradient(to bottom, rgba(10, 12, 8, 0) 80%, var(--ground) 100%);
+  }
+  .hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-copy { padding-top: 48px; }
+  .lp .lede { font-size: 17px; margin-bottom: 24px; }
+  .hero-phone { grid-column: 1; justify-self: center; width: var(--pw); margin-top: 48px; }
+
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: calc(var(--rise) + 48px); }
+  .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); padding-top: 80px; gap: 40px; }
+  .feat.flip .feat-visual { order: 0; }
+  .lp .sub { font-size: 17px; margin-bottom: 24px; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  .shot { width: min(100%, 320px); }
 }
