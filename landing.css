@@ -1,0 +1,362 @@
+/* Teebuk's two home pages: site/index.html (English) and site/th/index.html (Thai).
+   Loaded after style.css and built on its tokens (sand ground, ink, the brand green), so the legal
+   pages are untouched.
+
+   The page is one Saturday round, top to bottom (owner's "รื้อใหญ่" after an unslop audit,
+   2026-11-30). A scene hero: the owner's photo of a Thai course in morning mist fills the width, the
+   headline sits on its calm left side, and the scoring phone rises out of its bottom edge. Then one
+   row of three facts, and one section per part of the round, each a short text beside one real
+   screen, its points ruled like the lines of a scorecard. The colour lives in two places only: the
+   photo and the handicap card. Everything else is sand, ink and one green button.
+
+   The page runs no script (the privacy policy says only /u/ does). The only motion is the
+   headline's short entrance and what the scroll drives: the eighteen holes in the bar, the bar's
+   button arriving once the big one has gone by, and the handicap ring filling. Without scroll
+   timelines, or with Reduce Motion on, everything is simply there. */
+
+.lp {
+  --black: #0f110d;            /* the app's black card */
+  --on-black: #f1efe4;
+  --on-black-2: #b4b2a6;
+  --on-photo: #f6f3e8;
+  --frame: #16180f;            /* the phone's body */
+  --shot: #efebe0;             /* the app's light ground, behind every screenshot */
+  --tier: #d9a621;             /* Mid Handicap's colour in the app (TIER_SWATCH.intermediate) */
+  --on-tier: #47360b;
+  --lift: 0 24px 48px -24px rgba(26, 28, 22, 0.36), 0 8px 16px -8px rgba(26, 28, 22, 0.16);
+  --edge: transparent;         /* a hairline round dark things, needed on the dark ground only */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --w: 1160px;
+  --pad: clamp(20px, 5vw, 40px);
+  --hero-h: clamp(600px, calc(100svh - 72px), 840px);
+  --pw: clamp(232px, 21vw, 296px);   /* the hero phone's width */
+  --rise: calc(var(--pw) * 0.25);     /* how far the hero phone runs past the photo's bottom edge: a
+                                         little, so most of its screen is in the first view */
+  font-size: 18px;
+  overflow-x: clip;
+}
+@media (prefers-color-scheme: dark) {
+  .lp {
+    --black: #1b1b1e;
+    --frame: #050505;
+    --lift: 0 24px 48px -24px #000;
+    --edge: rgba(241, 239, 228, 0.12);
+  }
+}
+
+/* English inside a Thai page (the closing line) keeps the Latin face and its weight. */
+.lp [lang="en"] { font-family: "Rubik", "Mitr", system-ui, sans-serif; }
+
+/* Where the visitor came from (the note on #from-round at the top of each page). Each App Store
+   button and language link has a twin: the .via-site one shows to everyone, the .via-round one
+   while #from-round is the page's target, that is to a visitor who came from a round shared in
+   LINE. The id outranks every display set on .get, .store and .lang a. */
+#from-round:not(:target) ~ * .via-round,
+#from-round:target ~ * .via-site { display: none; }
+
+/* ---------- the bar: brand, language, a small download button, and the round's eighteen holes ---------- */
+
+.lp-top { position: sticky; top: 0; z-index: 20; background: var(--ground); }
+.lp-top-in {
+  max-width: var(--w); margin: 0 auto; padding: 16px var(--pad) 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.lp-nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.lp-nav .lang a { color: var(--ink2); text-decoration: none; transition: color 0.15s var(--ease); }
+.lp-nav .lang a:hover { color: var(--ink); }
+.get {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px;
+  background: var(--ink); color: var(--ground); font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.get:hover { background: color-mix(in srgb, var(--ink) 84%, var(--ground)); }
+.get:active { transform: scale(0.97); }
+.lp a.get:focus-visible { border-radius: 999px; }
+
+/* The signature. The hole view's progress row: eighteen dashes, green for the holes behind you and
+   ink for the one you are on. Here the round is the page, and scrolling plays it. Stepped, so a dash
+   is either played or not. Hidden where a browser cannot tie it to the scroll. */
+.holes { display: none; }
+@supports (animation-timeline: scroll()) {
+  .holes { display: block; padding: 0 var(--pad); }
+  .holes i {
+    --gap: 4px;
+    --dash: calc((100% - 17 * var(--gap)) / 18);
+    display: block; max-width: calc(var(--w) - 2 * var(--pad)); height: 3px; margin: 0 auto;
+    /* Two layers only, so the two sizes below animate as numbers (a third, colour-only layer
+       would add an `auto` size and make the whole list flip at the halfway mark instead). */
+    background-color: var(--rule);
+    background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: 0% 100%, 5.5556% 100%;
+    -webkit-mask: repeating-linear-gradient(to right, #000 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--gap)));
+    mask: repeating-linear-gradient(to right, #000 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--gap)));
+    animation: holes steps(18, end) both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes holes { to { background-size: 100% 100%, 105.5556% 100%; } }
+
+/* ---------- type: Rubik and Mitr, 500 at most, size and colour for hierarchy ---------- */
+
+.lp h1 {
+  font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.03em;
+  font-weight: 500; margin: 0 0 24px; text-wrap: balance;
+}
+.lp h1:lang(th) { font-size: clamp(40px, 5vw, 64px); line-height: 1.24; letter-spacing: 0; }
+.lp h2 {
+  font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em;
+  font-weight: 500; margin: 0 0 16px; text-wrap: balance;
+}
+.lp h2:lang(th) { line-height: 1.32; letter-spacing: 0; }
+.lp h2[lang="en"] { line-height: 1.08; letter-spacing: -0.03em; }
+.lp p { margin: 0 0 16px; max-width: 34em; text-wrap: pretty; }
+.lp .sub { font-size: 19px; line-height: 1.6; color: var(--ink2); margin: 0 0 32px; }
+.lp .note { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 24px 0 0; max-width: 32em; }
+
+/* ---------- the button: the one green thing on the page ---------- */
+
+.store {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 24px; border-radius: 999px;
+  background: var(--accent); color: #10140e;
+  font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.store:hover { background: color-mix(in srgb, var(--accent) 86%, #ffffff); }
+.store:active { transform: scale(0.98); }
+.store:focus-visible, .lp a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.store:focus-visible { border-radius: 999px; }
+/* On the photo and the black finale the ink ring would vanish: the light one there. */
+.hero .store:focus-visible, .finale .store:focus-visible { outline-color: var(--on-photo); }
+
+/* ---------- hero: the course, the headline on its calm side, the phone rising out of it ---------- */
+
+.hero { position: relative; isolation: isolate; }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #2a3324; }
+/* The owner's photo (ChatGPT image generation, 2026-11-11), 3:2: limestone hills in mist, a green
+   with a red flag on the left, a group walking up the fairway with their caddies on the right.
+   Toned down to 0.8 so the phone in front stays the brightest thing (owner, 2026-11-11); --dim is
+   the one number to change. A video can take the photo's place, see the note in the page. */
+.scene > img, .scene > video {
+  --dim: 0.8;
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 16%;
+  filter: brightness(var(--dim));
+}
+/* Shade on the headline's side only, and the bottom edge let down into the page's ground, so the
+   photo has no hard edge where the phone runs past it. Neutral, never a colour. */
+.scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 12, 8, 0.62) 0%, rgba(10, 12, 8, 0.38) 36%, rgba(10, 12, 8, 0) 62%),
+    linear-gradient(to bottom, rgba(10, 12, 8, 0) 72%, var(--ground) 100%);
+}
+
+/* Text column, the phone, and the rest of the photo: on a wide screen the group walking up the
+   fairway (70–92% across the photo) stays clear of the phone. */
+.hero-in {
+  max-width: var(--w); min-height: var(--hero-h); margin: 0 auto; padding: 0 var(--pad);
+  display: grid; grid-template-columns: minmax(0, 540px) var(--pw) minmax(0, 1fr);
+  column-gap: 48px; align-items: start;
+}
+.hero-copy { padding-top: clamp(64px, 13vh, 112px); color: var(--on-photo); }
+.lp .hero h1 { color: var(--on-photo); }
+/* The English headline is two sentences ("Snap the caddie’s card. Teebuk reads every hole"): a size
+   down from the page's h1 keeps it to three lines beside the phone. */
+.lp .hero h1:lang(en) { font-size: clamp(40px, 4.4vw, 60px); }
+.lp .lede { font-size: 19px; line-height: 1.6; color: rgba(246, 243, 232, 0.86); margin: 0 0 32px; max-width: 30em; }
+.lp .fine { font-size: 15px; color: rgba(246, 243, 232, 0.72); margin: 16px 0 0; }
+.hero-phone { grid-column: 2; align-self: end; margin-bottom: calc(-1 * var(--rise)); }
+.hero-phone .phone { width: 100%; }
+/* The screen is the app's scan, recorded (600 × 1170, the app's screen between the status bar and the
+   home bar); the still stands in for a visitor who asked for less motion. */
+.hero-phone video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1170; background: var(--shot); }
+.hero-phone .still { display: none; }
+
+/* ---------- three facts in one row ---------- */
+
+.facts {
+  max-width: var(--w); margin: 0 auto; padding: calc(var(--rise) + 64px) var(--pad) 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;
+}
+.fact { border-top: 1px solid var(--rule); padding-top: 20px; }
+.lp .fact h2 { font-size: 22px; line-height: 1.4; letter-spacing: 0; margin: 0 0 8px; }
+.lp .fact h2[lang="en"], .lp .fact h2:lang(en) { line-height: 1.3; letter-spacing: -0.01em; }
+.lp .fact p { font-size: 16px; line-height: 1.6; color: var(--ink2); margin: 0; }
+.count { font-weight: inherit; font-variant-numeric: tabular-nums; }
+
+/* ---------- one section per part of the round: text beside one real screen ---------- */
+
+.feat {
+  max-width: var(--w); margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--pad) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 48px 96px;
+}
+.feat.flip { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+.feat.flip .feat-visual { order: -1; }
+.feat-visual { display: grid; justify-items: center; }
+.feat-visual .phone { width: min(100%, 288px); }
+
+/* The points, ruled like the lines of a scorecard: the name, then what it does. */
+.rows { margin: 0; border-top: 1px solid var(--rule); }
+.rows > div {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 4px 24px;
+  padding: 16px 0; border-bottom: 1px solid var(--rule);
+}
+.rows dt { font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--ink); }
+.rows dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink2); }
+
+/* The share card is a real object: the dark story card, a little turned, as if laid on the table. */
+.shot { margin: 0; width: min(100%, 360px); }
+.shot img {
+  display: block; width: 100%; height: auto; border-radius: 28px; background: #14160f;
+  box-shadow: var(--lift); outline: 1px solid var(--edge); transform: rotate(-3deg);
+}
+
+/* ---------- the close ---------- */
+
+.finale { max-width: var(--w); margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--pad) clamp(64px, 8vw, 96px); }
+.finale-in {
+  text-align: center; border-radius: 24px; outline: 1px solid var(--edge);
+  background: var(--black); padding: clamp(64px, 9vw, 112px) clamp(24px, 6vw, 80px);
+}
+.lp .finale h2 { color: var(--on-black); font-size: clamp(40px, 5.4vw, 72px); margin: 0 auto 16px; }
+.lp .finale p { color: var(--on-black-2); margin: 0 auto 32px; font-size: 19px; line-height: 1.6; text-wrap: balance; }
+
+/* ---------- footer ---------- */
+
+.lp-foot {
+  max-width: var(--w); margin: 0 auto; padding: 40px var(--pad) 56px;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
+  display: grid; gap: 24px 40px;
+}
+@media (min-width: 760px) { .lp-foot { grid-template-columns: 1fr auto; } .foot-fine { grid-column: 1 / -1; } }
+.lp .foot-brand p { color: var(--ink2); font-size: 16px; margin: 8px 0 0; }
+.lp-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-content: start; font-size: 15px; }
+.lp-foot nav a { color: var(--ink2); }
+.lp .lp-foot p { color: var(--muted); max-width: 60em; margin: 0 0 8px; }
+
+/* ---------- the phone ---------- */
+
+.phone { container-type: inline-size; width: min(100%, 320px); margin: 0 auto; }
+.phone-body {
+  background: var(--frame); border-radius: 15.5cqw; padding: 2.9cqw;
+  box-shadow: var(--lift); outline: 1px solid var(--edge);
+}
+.phone-screen { border-radius: 12.7cqw; overflow: hidden; background: var(--shot); }
+.phone-screen img { display: block; width: 100%; height: auto; }
+/* The captures are the app's own screen, below the status bar. The bar here is drawn. */
+.phone-status {
+  position: relative; height: 13.6cqw; padding: 2.2cqw 9cqw 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font: 600 4.7cqw/1 "Rubik", system-ui, sans-serif; color: #1a1c16;
+}
+.phone-status::before {
+  content: ""; position: absolute; left: 50%; top: 3.6cqw; width: 28cqw; height: 8.4cqw;
+  margin-left: -14cqw; border-radius: 999px; background: #0b0c09;
+}
+.phone-status b { width: 7.6cqw; height: 3.7cqw; border-radius: 1.2cqw; background: #1a1c16; }
+.phone-home { height: 6.4cqw; display: grid; place-items: center; }
+.phone-home::after { content: ""; width: 36%; height: 1.5cqw; border-radius: 999px; background: rgba(26, 28, 22, 0.3); }
+
+/* ---------- the handicap card, drawn as the app draws it (the ring fills as it comes into view) ---------- */
+
+.hcp { container-type: inline-size; width: min(100%, 400px); margin: 0 auto; view-timeline: --hcp block; }
+.hcp-card {
+  background: #0f110d; color: #f1efe4; border-radius: 9cqw; padding: 7.5cqw 7cqw 7cqw;
+  box-shadow: var(--lift); outline: 1px solid var(--edge);
+  font-family: "Rubik", "Mitr", system-ui, sans-serif; font-variant-numeric: slashed-zero;
+}
+.hcp-top { display: grid; grid-template-columns: 50cqw 1fr; align-items: center; gap: 4cqw; }
+.hcp-ring { position: relative; aspect-ratio: 1; }
+.hcp-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hcp-ring .track { fill: none; stroke: rgba(241, 239, 228, 0.13); stroke-width: 9; }
+/* The glow is the app's own ring (the owner's pick there), kept so the card looks like the app. */
+.hcp-ring .arc {
+  fill: none; stroke: var(--tier); stroke-width: 9; stroke-linecap: round;
+  stroke-dasharray: 80 100;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tier) 55%, transparent));
+}
+.hcp-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.hcp-num strong { font-size: 15cqw; line-height: 1; font-weight: 600; color: #f1efe4; }
+.hcp-num span { font-size: 3.4cqw; color: #b4b2a6; margin-top: 1.6cqw; }
+.hcp-num span:lang(th) { font-family: "Mitr", "Rubik", sans-serif; font-weight: 400; }
+.hcp-side { text-align: right; font-size: 4.2cqw; line-height: 1.5; color: #b4b2a6; }
+.hcp-side:lang(th) { font-family: "Mitr", "Rubik", sans-serif; font-weight: 400; }
+.hcp-pill {
+  display: inline-block; margin-bottom: 2.4cqw; padding: 1.6cqw 3.6cqw; border-radius: 999px;
+  background: var(--tier); color: var(--on-tier);
+  font: 600 4.4cqw/1.3 "Rubik", sans-serif; white-space: nowrap;
+}
+.hcp-side span { display: block; }
+.hcp-next { margin-top: 6.5cqw; padding-top: 5.5cqw; border-top: 1px solid rgba(241, 239, 228, 0.15); }
+.hcp-next:lang(th) { font-family: "Mitr", "Rubik", sans-serif; }
+.lp .hcp-next p { margin: 0; max-width: none; color: #b4b2a6; font-size: 4.2cqw; line-height: 1.5; font-weight: 400; }
+.lp .hcp-next p:first-child { color: #f1efe4; font-size: 5cqw; font-weight: 500; }
+
+/* ---------- motion: one short entrance, and only what the scroll drives ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: rise 0.5s var(--ease) backwards; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.05s; }
+  .hero-copy > :nth-child(3), .hero-copy > :nth-child(4) { animation-delay: 0.1s; }
+  .hero-copy > :nth-child(5) { animation-delay: 0.15s; }
+
+  @supports (animation-timeline: view()) {
+    /* The bar's button comes in once the hero's button has gone by. */
+    .get { animation: get-in linear both; animation-timeline: scroll(root block); animation-range: 40vh 56vh; }
+    .hcp-ring .arc { animation: ring linear both; animation-timeline: --hcp; animation-range: entry 30% cover 52%; }
+  }
+}
+
+/* The entrance moves things; it never hides them. A page whose clock is not running (a tab opened
+   in the background, a preview that takes its picture on the first frame) holds the first keyframe,
+   and a faded-out first keyframe would leave the headline and the button invisible there. */
+@keyframes rise { from { transform: translateY(8px); } }
+
+/* The scan plays on its own; a visitor who asked for less motion sees one frame of it instead. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone video { display: none; }
+  .hero-phone .still { display: block; }
+}
+@keyframes get-in { from { opacity: 0; visibility: hidden; } }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+
+/* On paper nothing scrolls: the ring is full and nothing is shifted. */
+@media print {
+  .holes, .lp-top { position: static; }
+  .holes { display: none; }
+  .lp *, .lp *::before, .lp *::after { animation: none !important; }
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 1023px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr) var(--pw); column-gap: 40px; }
+  .feat, .feat.flip { gap: 48px 56px; }
+}
+@media (max-width: 759px) {
+  .lp { --pw: min(64vw, 248px); --rise: calc(var(--pw) * 0.56); }
+  .lp-top-in { padding-block: 12px 8px; }
+  .lp-nav { gap: 16px; }
+  .get { height: 32px; padding: 0 12px; font-size: 14px; }
+
+  /* The photo stays behind the whole block; the shade comes from the top, where the words are. */
+  .scene > img, .scene > video { object-position: 58% 20%; }
+  .scene::after {
+    background:
+      linear-gradient(to bottom, rgba(10, 12, 8, 0.64) 0%, rgba(10, 12, 8, 0.4) 44%, rgba(10, 12, 8, 0) 68%),
+      linear-gradient(to bottom, rgba(10, 12, 8, 0) 80%, var(--ground) 100%);
+  }
+  .hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-copy { padding-top: 48px; }
+  .lp .lede { font-size: 17px; margin-bottom: 24px; }
+  .hero-phone { grid-column: 1; justify-self: center; width: var(--pw); margin-top: 48px; }
+
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: calc(var(--rise) + 48px); }
+  .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); padding-top: 80px; gap: 40px; }
+  .feat.flip .feat-visual { order: 0; }
+  .lp .sub { font-size: 17px; margin-bottom: 24px; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  .shot { width: min(100%, 320px); }
+}
